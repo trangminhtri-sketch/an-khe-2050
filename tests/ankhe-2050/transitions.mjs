@@ -45,5 +45,5 @@ for(const index of [1,2,3,4,5,1,5,4,0,1]){
 }
 }
 api.go(1);step(3);swipe();assert.equal(api.get().pendingAdvance,true);let elapsed=0;while(api.get().selected===0&&elapsed<14){step(.1);elapsed+=.1}assert.equal(api.get().selected,1,'Swipe finishes story before next scene');assert.ok(api.get().cameraFlight,'Automatic next scene animates');
-assert.equal(api.get().cfg.version,22);assert.equal(api.get().chapters[0][3],50);assert.equal(api.get().chapters[1][3],20);
+assert.equal(api.get().cfg.version,23);assert.equal(api.get().chapters[0][3],50);assert.equal(api.get().chapters[1][3],20);
 console.log(JSON.stringify({reduced,transitions:results.length,earlySwipe:true,autoAdvance:true,pause:true,continuousFov:true}));
