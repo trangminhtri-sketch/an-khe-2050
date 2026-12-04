@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {TestAudioContext} from './audio-stub.mjs';
+import {api,step} from './fixtures.mjs';
+assert.ok(TestAudioContext.instances.length>0,'Starting the tour enables audio without a separate sound toggle');
+assert.equal(TestAudioContext.instances.at(-1).state,'running');
+api.go(5);step(5);
+const s=api.get();
+assert.equal(s.lampCone.geometry.type,'ConeGeometry');
+assert.ok(s.lampCone.visible&&s.lampCone.count>0,'Circular spotlight volumes remain visible');
+const html=fs.readFileSync('index.html','utf8'),header=html.match(/<header>([\s\S]*?)<\/header>/)[1];
+const buttons=[...header.matchAll(/<button id="([^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(buttons,['language','pause']);
+assert.ok(!html.includes('lampGlow'),'No flat square glow is created or rendered');
+console.log(JSON.stringify({audioStartsWithTour:true,headerControls:buttons,circularLights:s.lampCone.count,squareGlows:0}));
